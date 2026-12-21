@@ -21,9 +21,9 @@ import pathlib
 import re
 
 OUT = pathlib.Path(__file__).resolve().parent
-EFFECTIVE_KO = "2026년 11월 16일"
-EFFECTIVE_EN = "November 16, 2026"
-# 개인정보 처리방침의 시행일은 검토 후 두 언어에 함께 기입한다. 약관 시행일은 그대로 둔다.
+EFFECTIVE_KO = "2026년 12월 21일"
+EFFECTIVE_EN = "December 21, 2026"
+# 개인정보 처리방침과 약관의 시행일은 두 언어에 각각 맞춘다.
 PRIVACY_EFFECTIVE_KO = "2026년 12월 21일"
 PRIVACY_EFFECTIVE_EN = "December 21, 2026"
 CONTACT = "planarfigure@gmail.com"
@@ -94,7 +94,7 @@ PRIVACY_KO = [
        "앱, 공유 메뉴의 쏙, 위젯이 같은 기록을 보도록 기기 안의 공유 저장 공간(App Group)을 씁니다. 기기 백업에 포함될 수 있는 정보는 9항에서 설명합니다."]]),
     ("4. 기기 안에서만 처리하는 기능",
      [["사진 속 글자·바코드 인식: 기기 안의 인식 기능으로 처리합니다(안드로이드는 기기 안 인식 모델, 아이폰은 Apple Vision).",
-       "날짜·장소 이름 후보: 읽은 글자에서 후보를 고를 뿐이며, 이용자가 확인한 값만 알림과 기록에 씁니다.",
+       "사진에서 읽은 날짜와 장소 이름은 후보로 제시합니다. 쿠폰의 날짜 후보가 가까워지면 날짜가 맞는지 기기 알림으로 물을 수 있습니다. 기한 알림에는 직접 확인한 날짜를 씁니다.",
        "읽어주기(요리 모드): 기기에 설치된 음성 합성 기능을 사용합니다.",
        "음성 명령(요리 모드): 기기 안 음성 인식만 사용합니다. 기기가 이를 지원하지 않으면 음성 명령을 켜지 않습니다.",
        "알림: 기기 안에서 예약하는 알림입니다. 알림을 보내는 서버는 없습니다."]]),
@@ -102,7 +102,7 @@ PRIVACY_KO = [
      ["권한은 휴대폰 설정에서 언제든 끌 수 있습니다. 끈 권한과 관련된 기능만 멈추고 나머지는 계속 쓸 수 있습니다.",
       "### 안드로이드",
       ["사진: 새 스크린샷을 감지하고 담아 둔 사진을 보여 주기 위해",
-       "알림: 캡처 직후 폴더 고르기, 날짜 알림, 감지 상태 표시를 위해",
+       "알림: 캡처 직후 폴더 고르기, 날짜 확인과 기한 알림, 직접 고른 다시 보기 알림, 감지 상태 표시를 위해",
        "다른 앱 위에 표시(선택): 캡처 직후 화면 구석에 폴더 버튼을 띄우기 위해",
        "카메라: 앱 안에서 기록 사진을 찍기 위해",
        "마이크: 요리 모드에서 \"다음\", \"다시\" 같은 짧은 음성 명령을 알아듣기 위해",
@@ -116,7 +116,7 @@ PRIVACY_KO = [
        "사진 추가: 이용자가 내보내기를 고른 기록 사진을 사진 앱에 저장하기 위해",
        "카메라: 앱 안에서 기록 사진을 찍기 위해",
        "마이크·음성 인식: 이용자가 요리 모드에서 음성 명령을 켰을 때만 짧은 명령을 알아듣기 위해",
-       "알림: 날짜 알림과 요리 타이머를 위해"],
+       "알림: 날짜 확인과 기한 알림, 직접 고른 다시 보기 알림, 요리 타이머를 위해"],
       "아이폰에서는 운영체제 특성상 스크린샷 직후 다른 앱 위에 버튼을 띄우지 않습니다. 사진은 공유 메뉴, 단축어, 앱 안 사진 고르기로 담습니다."]),
     ("6. 이용자가 직접 밖으로 보내는 경우",
      ["다음은 이용자가 직접 고를 때만 일어나며, 받는 쪽 서비스의 정책이 적용됩니다.",
@@ -192,7 +192,7 @@ PRIVACY_EN = [
        "The App, the ssok share extension and the widgets use a shared storage area on the device (App Group) so they see the same records. Section 9 explains how device backups work."]]),
     ("4. Processed on the device only",
      [["Text and barcode recognition runs on the device (an on-device model on Android, Apple Vision on iPhone).",
-       "Date and place-name suggestions are only suggestions taken from the recognized text. Only values you confirm are used for reminders and records.",
+       "Dates and place names read from photos are suggestions. A local notification may ask you to check a suggested coupon date as it approaches. Expiry reminders use the date you confirm.",
        "Read-aloud (cooking mode) uses the speech voices installed on your device.",
        "Voice commands (cooking mode) use on-device speech recognition only. If your device does not support it, voice commands stay off.",
        "Notifications are scheduled locally on the device. There is no push server."]]),
@@ -200,7 +200,7 @@ PRIVACY_EN = [
      ["You can turn permissions off at any time in your phone settings. Only the related feature stops.",
       "### Android",
       ["Photos: to detect new screenshots and show the photos you saved",
-       "Notifications: to pick a folder right after a capture, for date reminders and to show detection status",
+       "Notifications for folder selection after a screenshot, date checks, expiry reminders, one-time reminders you choose and detection status",
        "Display over other apps (optional): to show folder buttons in a corner right after a capture",
        "Camera: to take photo notes inside the App",
        "Microphone: to understand short voice commands such as \"next\" or \"again\" in cooking mode",
@@ -214,7 +214,7 @@ PRIVACY_EN = [
        "Add to Photos: to save record photos you choose to export to your Photos library",
        "Camera: to take photo notes inside the App",
        "Microphone and speech recognition: only when you turn on voice commands in cooking mode",
-       "Notifications: for date reminders and cooking timers"],
+       "Notifications for date checks, expiry reminders, one-time reminders you choose and cooking timers"],
       "On iPhone, the system does not let apps show buttons over other apps right after a screenshot. You add photos through the share sheet, Shortcuts or the in-app photo picker."]),
     ("6. When you send something out yourself",
      ["These happen only when you choose them, and the receiving service's policy applies.",
@@ -270,14 +270,16 @@ TERMS_KO = [
      ["앱은 이용자의 기기 안에서 스크린샷을 폴더로 정리하고, 날짜 알림·검색·요리 모드·사진 기록·위젯·백업 파일 같은 기능을 제공하는 도구입니다. "
       "별도 서버나 계정 없이 기기 안에서 동작합니다."]),
     ("3. 쏙 프로와 계속 쓸 수 있는 기능",
-     [["안드로이드 1.0.6부터 사진 전체 접근을 허용한 뒤 처음 찾은 기존 스크린샷 목록은 정리를 끝낼 때까지 무료로 담고 정리할 수 있습니다. 이 첫 목록의 저장은 무료 횟수에서 차감하지 않으며, 이후 새로 생긴 사진은 첫 목록에 추가되지 않습니다.",
-       "새 캡처는 이용권과 상관없이 늘 미분류에 모입니다. 안드로이드 1.0.8부터 무료 횟수는 미분류의 캡처를 처음 폴더에 담을 때 1회씩 차감하며, 새 촬영 기록 시작과 합쳐 총 20회 무료로 사용할 수 있습니다. 폴더 사이 옮기기·이미 담은 항목의 재분류는 차감하지 않으며, 담은 것을 지우거나 되돌려도 사용 횟수는 되돌아가지 않습니다.",
-       "그 뒤 캡처를 폴더에 담고 새 기록을 시작하려면 \"쏙 프로\" 이용권이 필요합니다.",
+     [["안드로이드와 아이폰에서 사진 접근 권한이나 결제 없이 예시 쿠폰이나 레시피를 폴더에 담고 다시 찾아볼 수 있습니다. 예시는 실제 보관함에 저장되지 않습니다. 예시를 사용해도 구독이나 첫 달 무료 혜택이 시작되지 않고, 알림이 예약되거나 무료 횟수가 차감되지 않습니다.",
+       "안드로이드 1.0.6부터 사진 전체 접근을 허용한 뒤 처음 찾은 기존 스크린샷 목록은 정리를 끝낼 때까지 무료로 담고 정리할 수 있습니다. 이 첫 목록의 저장은 무료 횟수에서 차감하지 않으며, 이후 새로 생긴 사진은 첫 목록에 추가되지 않습니다.",
+       "안드로이드에서 새 캡처를 미분류에 모으는 기능은 무료입니다. 쏙 프로 이용권이나 남은 무료 횟수가 없어도 쓸 수 있습니다. 안드로이드 1.0.8부터는 새 캡처를 처음 폴더에 담는 횟수와 새 촬영 기록을 시작하는 횟수를 합쳐 총 20회까지 무료입니다. 저장에 성공한 캡처 한 장이나 새 기록 한 건당 1회씩 차감합니다. 폴더 사이 옮기기·이미 담은 항목의 재분류는 차감하지 않으며, 담은 것을 지우거나 되돌려도 사용 횟수는 되돌아가지 않습니다.",
+       "안드로이드에서 무료 20회를 모두 쓰면 새 캡처를 폴더에 담거나 새 촬영 기록을 시작할 때 쏙 프로 이용권이 필요합니다.",
+       "아이폰에서는 내 사진을 새로 담거나 새 촬영 기록을 시작하려면 처음부터 쏙 프로 이용권이 필요합니다. 안드로이드의 무료 첫 정리, 무료 미분류 수집과 무료 20회는 아이폰에 적용되지 않습니다.",
        "이용권이 없어도 이미 담은 것을 열고, 꺼내 쓰고, 끝내고, 삭제할 수 있습니다. 날짜 알림, 요리 모드, 폴더 만들기, 이미 시작한 기록에 사진 추가하기도 계속 쓸 수 있습니다.",
        "쏙 프로는 월 구독과 평생 구매 두 가지이며, 제공하는 기능은 같습니다. Google Play 안드로이드판의 한국 기준 월 구독은 월 1,000원, 평생 구매는 15,000원입니다. 해외 안드로이드 월 요금도 1,000원을 기준으로 환산·인하했습니다. 아이폰판 및 다른 국가의 통화·세금·최종 가격은 각 스토어의 구매 화면에서 확인해 주세요.",
        "앱 자체에서 따로 운영하는 무료 체험 기간은 없습니다."]]),
     ("4. 월 구독: 첫 달 무료와 자동 갱신",
-     [["월 구독을 처음 시작하는 이용자는 첫 달을 무료로 쓸 수 있습니다. 첫 달 무료는 스토어 계정당 한 번이며, 받을 수 있는지는 각 스토어가 정합니다"
+     [["월 구독을 처음 시작할 때 스토어가 해당 계정에 첫 달 무료 혜택을 제공하고 이용자가 구매 화면에서 월 구독을 직접 승인한 경우에만 무료 1개월이 시작됩니다. 첫 달 무료는 스토어 계정당 한 번이며, 대상 여부는 각 스토어가 정합니다"
        "(Google Play의 무료 체험, App Store의 첫 구독 혜택).",
        "무료 기간 이후의 유료 전환은 각 스토어의 동의 절차와 구매 화면에 표시된 조건에 따릅니다. 한국 Google Play는 유료 전환 전에 동의를 요청하며, 기한 내 동의하지 않으면 구독을 취소합니다. 유료 구독은 해지하지 않는 한 매월 자동 갱신되며 요금이 청구됩니다.",
        "Google Play: 무료 체험이 끝나기 전에 해지하면 요금이 청구되지 않습니다. 해지는 Google Play 앱 → 프로필 → 결제 및 정기 결제 → 정기 결제에서 할 수 있습니다.",
@@ -301,7 +303,8 @@ TERMS_KO = [
      [f"App Store에서 받은 앱에는 이 약관과 함께 Apple의 표준 최종 사용자 사용권 계약(EULA)이 적용됩니다. {APPLE_EULA}"]),
     ("9. 인식 결과와 알림의 한계",
      ["사진에서 읽은 날짜·장소 이름·재료와 조리 순서는 자동 인식이라 틀릴 수 있으며, 개발자는 그 정확성을 보장하지 않습니다. "
-      "앱이 보여 주는 날짜는 후보일 뿐이고 이용자가 확인한 값만 알림에 씁니다. 쿠폰 만료일이나 예약 날짜 같은 중요한 정보는 원본에서 직접 확인해 주세요. "
+      "사진에서 읽은 날짜는 후보입니다. 쿠폰의 날짜 후보가 가까워지면 날짜가 맞는지 물을 수 있습니다. 기한 알림에는 이용자가 확인한 날짜를 씁니다. 쿠폰 만료일이나 예약 날짜 같은 중요한 정보는 원본에서 직접 확인해 주세요. "
+      "이와 별도로 ‘나중에 알려 주기’에서 시간을 고르면 기기에 일회성 알림을 예약해 선택한 시각에 해당 캡처를 다시 볼 수 있게 합니다. "
       "알림은 기기의 절전·알림 설정에 따라 늦거나 오지 않을 수 있습니다."]),
     ("10. 사진 기록의 성격",
      ["앱에서 찍은 사진에 표시되는 시각과 기록은 이용자의 기억을 돕기 위한 것이며, 법적 증거로서의 효력을 보장하지 않습니다."]),
@@ -326,14 +329,16 @@ TERMS_EN = [
      ["The App organizes screenshots into folders on your device and offers date reminders, search, cooking mode, photo notes, widgets and backup files. "
       "It works on your device, with no server and no account."]),
     ("3. ssok Pro and what stays available",
-     [["Starting with Android version 1.0.6, the existing screenshots found on the first scan after full photo access is granted can be saved and organized for free until that batch is finished. Saving this initial batch does not use the free-save allowance. Screenshots created later are not added to that batch.",
-       "New screenshots always collect in Unsorted, with or without ssok Pro. Starting with Android version 1.0.8, a free use is counted when a screenshot is first filed from Unsorted into a folder; filing and starting new photo records share a total of 20 free uses. Moving items between folders or reorganizing saved items does not use one, and deleting or undoing does not restore the allowance.",
-       "After that, filing screenshots into folders and starting new records requires \"ssok Pro\" access.",
-       "Without it, you can still open, use, finish and delete what you already saved. Date reminders, cooking mode, making folders and adding photos to a record you already started also keep working.",
+     [["On Android and iPhone, you can file and find a sample coupon or recipe without granting photo access or making a purchase. The sample stays out of your library. Trying it does not start a subscription or a free month, schedule a reminder, or use a free save.",
+       "Starting with Android version 1.0.6, the existing screenshots found on the first scan after full photo access is granted can be saved and organized for free until that batch is finished. Saving this initial batch does not use the free-save allowance. Screenshots created later are not added to that batch.",
+       "On Android, collecting new screenshots in Unsorted is free even if you have no free saves left and no ssok Pro access. Starting with Android version 1.0.8, you have 20 free saves in total for filing new screenshots for the first time and starting new photo records. Each successfully filed screenshot or newly saved record uses one free save. Moving items between folders or reorganizing saved items does not use one, and deleting or undoing does not restore the allowance.",
+       "On Android, after those 20 free saves, you need ssok Pro to file new screenshots or start new photo records.",
+       "On iPhone, you need ssok Pro to save your own photos or start new photo records, including the first one. The free first cleanup, free collection in Unsorted and 20 free saves are available only on Android.",
+       "Without ssok Pro, you can still open, use, finish and delete what you already saved. Date reminders, cooking mode, making folders and adding photos to a record you already started also keep working.",
        "ssok Pro comes as a monthly subscription or a lifetime purchase with the same features. For Android on Google Play in South Korea, the monthly subscription is KRW 1,000 per month and the lifetime purchase is KRW 15,000. Android monthly prices in other countries have also been reduced using KRW 1,000 as the conversion basis. Check the relevant store purchase screen for iPhone prices, local currency, taxes and the final amount.",
        "The App does not run a separate trial period of its own."]]),
     ("4. Monthly subscription: free first month and auto-renewal",
-     [["New subscribers can use the first month free. The free month is available once per store account, and eligibility is decided by the store "
+     [["When you first subscribe, the free month starts only if the store offers it to your account and you confirm the monthly subscription on the store’s purchase screen. The free month is available once per store account, and eligibility is decided by the store "
        "(a Google Play free trial or an App Store introductory offer).",
        "Conversion after the free month follows the store's consent process and the conditions shown at purchase. In South Korea, Google Play requests consent before paid conversion and cancels the subscription if consent is not provided by the deadline. Paid subscriptions renew automatically every month unless you cancel.",
        "Google Play: cancel before the free trial ends and you will not be charged. Cancel in the Google Play app → profile → Payments & subscriptions → Subscriptions.",
@@ -357,7 +362,8 @@ TERMS_EN = [
      [f"For the App obtained from the App Store, Apple's Licensed Application End User License Agreement (standard EULA) applies in addition to these terms. {APPLE_EULA}"]),
     ("9. Limits of recognition and reminders",
      ["Dates, place names, ingredients and recipe steps read from photos are recognized automatically and can be wrong. The developer does not warrant their accuracy. "
-      "Dates shown by the App are suggestions; only values you confirm are used for reminders. Please check important details such as coupon expiry or booking dates in the original. "
+      "Dates read from photos are suggestions. The App may ask you to check a suggested coupon date as it approaches. Expiry reminders use the date you confirm. Please check important details such as coupon expiry or booking dates in the original. "
+      "Separately, when you choose a time in ‘Remind me later’, the App schedules a one-time reminder on your device to revisit that screenshot. "
       "Reminders may be late or missing depending on your device's battery and notification settings."]),
     ("10. Nature of photo notes",
      ["Times and notes shown on photos taken in the App are there to help you remember. They are not guaranteed to have any legal effect as evidence."]),
@@ -425,7 +431,7 @@ SUPPORT_KO = [
       "새 휴대폰에 같은 사진이 있으면 다시 이어 붙여요. 구매는 백업 파일이 아니라 스토어 계정으로 복원해요."]),
     ("날짜를 왜 확인하라고 하나요?",
      ["쿠폰이나 예약 화면에는 유효기간 말고도 주문일, 발행일, 결제일 같은 날짜가 함께 있어요. 쏙은 캡처 속 글자를 기기 안에서 읽어 날짜 후보를 보여 줄 뿐, "
-      "저절로 확정하지 않아요. 맞는 날짜를 확인해 주시면 그 날짜로 알림을 드려요. 틀린 후보는 직접 고칠 수 있어요."]),
+      "저절로 확정하지 않아요. 쿠폰 날짜가 가까워지면 맞는 날짜인지 물어볼 수 있어요. 날짜를 확인하거나 직접 고치면 그 날짜에 맞춰 기한을 알려 드려요. 기한과 별개로, 다시 보기 알림을 지원하는 버전에서는 원하는 시간을 고르면 한 번 더 알려 드려요."]),
     ("알림이 오지 않아요",
      [["휴대폰 설정에서 쏙의 알림이 켜져 있는지 확인해 주세요.",
        "안드로이드는 배터리 최적화가 앱을 멈추게 할 수 있어요. 앱 설정의 권한 목록에서 배터리 항목을 눌러 \"제한 없음\"으로 두면 감지와 알림이 안정적이에요.",
@@ -486,7 +492,7 @@ SUPPORT_EN = [
       "if the same photos are on the new phone, ssok links them again. Purchases are restored through your store account, not the backup file."]),
     ("Why do I need to confirm dates?",
      ["Coupon and booking screens often show several dates, such as the order date, issue date or payment date, besides the expiry date. "
-      "ssok reads the text on the device and only suggests dates; it never confirms them on its own. Once you confirm the right date, reminders use it. You can correct a wrong suggestion yourself."]),
+      "ssok suggests dates on your device and may ask you to check a coupon date as it approaches. Expiry reminders use the date you confirm or correct. On supported versions, you can also choose a one-time reminder to revisit a screenshot."]),
     ("I am not getting reminders",
      [["Check that notifications for ssok are allowed in your phone settings.",
        "On Android, battery optimization may stop the App. Tap the battery item in the App's permission list and set it to \"Unrestricted\" for reliable detection and reminders.",
