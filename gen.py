@@ -21,8 +21,11 @@ import pathlib
 import re
 
 OUT = pathlib.Path(__file__).resolve().parent
-EFFECTIVE_KO = "2026년 10월 27일"
-EFFECTIVE_EN = "October 27, 2026"
+EFFECTIVE_KO = "2026년 11월 16일"
+EFFECTIVE_EN = "November 16, 2026"
+# 개인정보 처리방침의 시행일은 검토 후 두 언어에 함께 기입한다. 약관 시행일은 그대로 둔다.
+PRIVACY_EFFECTIVE_KO = "2026년 12월 21일"
+PRIVACY_EFFECTIVE_EN = "December 21, 2026"
 CONTACT = "planarfigure@gmail.com"
 APP_KO = "쏙"
 APP_EN = "ssok"
@@ -64,26 +67,31 @@ footer { margin-top: 56px; color: #6E6E76; font-size: 13px; }
 PRIVACY_KO = [
     ("1. 요약",
      ["쏙(이하 \"앱\")은 나중에 쓸 스크린샷과 사진 기록을 휴대폰 안에서 정리하는 앱입니다. "
-      "안드로이드(Google Play)와 아이폰(App Store)에서 제공하며, 이 방침은 두 앱 모두에 적용됩니다.",
-      ["개발자는 이용자의 개인정보를 수집하지 않습니다. 개발자가 운영하는 서버가 없습니다.",
-       "회원가입·로그인·광고·분석 도구·추적 기능이 없습니다.",
-       "앱이 다루는 사진과 기록은 이용자의 기기 안에 저장되며, 개발자는 그 내용을 볼 수 없습니다."],
+      "이 방침은 안드로이드(Google Play)와 아이폰(App Store) 앱 모두에 적용됩니다.",
+      ["쏙은 개발자 서버나 회원가입, 로그인, 광고 없이 작동합니다.",
+       "안드로이드에서는 ‘내 사용 요약’을 위해 날짜별 사용 횟수를 기기에 기록합니다. 처음에는 기록이 켜져 있습니다.",
+       "앱이 사진이나 사용 기록을 개발자에게 자동으로 보내지 않습니다. 사용 요약은 이용자가 직접 메일로 보낼 수 있습니다."],
       "권한, 인터넷 연결, 백업처럼 플랫폼마다 다른 부분은 아래에 안드로이드와 아이폰으로 나눠 적었습니다."]),
     ("2. 개발자가 수집하는 정보",
-     ["없습니다. 앱은 개발자에게 어떤 정보도 보내지 않습니다. "
-      "이용자가 직접 개발자에게 메일을 보내는 경우에만 그 메일을 받게 됩니다(6항 참고)."]),
+     ["앱은 개발자에게 정보를 자동으로 보내지 않습니다. 직접 메일을 보내면 개발자가 발신 주소와 보낸 내용을 받습니다. 메일 종류별로 앱이 초안에 넣는 내용은 6항에서 확인할 수 있습니다."]),
     ("3. 앱이 기기 안에 저장하는 정보",
-     ["다음 정보는 이용자의 기기 안, 앱 전용 저장 공간에만 저장됩니다.",
+     ["쏙은 사진과 분류 기록을 기기의 앱 전용 공간에서 관리합니다. 백업과 기기 이전은 9항에서 설명합니다.",
+      "안드로이드와 아이폰의 예시 체험에서는 사진 접근 권한 없이 예시 쿠폰이나 레시피를 담고 다시 찾아볼 수 있습니다. 예시는 실제 보관함에 저장되지 않으며 체험으로 구독이 시작되거나 무료 횟수가 줄어들지 않습니다.",
       ["분류 기록: 어떤 사진을 어느 폴더에 넣었는지, 이용자가 정한 날짜·장소 이름, 끝냄 여부",
        "사진에서 읽은 글자: 검색과 날짜·장소 이름 후보를 위해 기기 안에서 읽은 글자 일부",
        "앱에서 찍은 사진: 앱 안 카메라로 찍은 기록 사진(갤러리나 사진 앱에는 저장되지 않습니다)",
        "설정값: 폴더 이름과 순서, 알림 시점, 화면 언어 등"],
       "### 안드로이드",
-      "스크린샷 원본은 갤러리에 그대로 있습니다. 앱은 원본을 복사하거나 옮기지 않고 위치(주소)만 기억합니다.",
+      "갤러리의 스크린샷을 쏙 폴더에 담으면 앱이 원본의 위치와 분류를 기록합니다. 갤러리의 원본은 그대로 두며 파일 관리자에 새 폴더나 사본을 만들지 않습니다.",
+      "‘설정 → 내 사용 요약’에서 기기 날짜 기준으로 오늘을 포함한 최근 28일의 합계와 날짜별 횟수를 볼 수 있습니다. 기록은 기본으로 켜져 있습니다.",
+      ["쏙을 연 날, 사진 전체 접근을 허용하고 쓴 날, 예시를 폴더에서 다시 열어 본 날을 각각 셉니다.",
+       "처음 폴더에 담은 캡처 수와 알림을 설정한 횟수를 셉니다. 첫 정리에서 담은 캡처도 포함하므로 무료 횟수 사용량과 다를 수 있습니다. 담아 둔 캡처를 다시 연 횟수와 그중 이전 날짜에 담은 캡처를 연 횟수도 셉니다.",
+       "무료 횟수가 부족했던 날, 프로 화면을 본 날, 결제를 시도한 날을 각각 셉니다. 구매 버튼을 누르면 결제 창이 열리지 않거나 결제를 취소해도 시도한 날로 기록될 수 있습니다."],
+      "사용 요약에는 날짜와 항목별 횟수만 기록합니다. 사진, 사진에서 읽은 글자, 파일 경로, 정확한 시각, 사용자나 기기의 식별자, 결제 결과나 금액은 기록하지 않습니다.",
       "### 아이폰",
       ["사진 앱에 있는 사진은 복사하지 않고 사진 보관함의 참조(식별자)만 기억합니다.",
        "공유 메뉴나 단축어로 받은 사진 중 사진 앱에서 찾을 수 없는 사진, 그리고 앱 카메라로 찍은 사진은 앱 전용 공간에 사본으로 저장합니다.",
-       "앱, 공유 메뉴의 쏙, 위젯이 같은 기록을 보도록 기기 안의 공유 저장 공간(App Group)을 씁니다. 이 공간도 기기 밖으로 나가지 않습니다."]]),
+       "앱, 공유 메뉴의 쏙, 위젯이 같은 기록을 보도록 기기 안의 공유 저장 공간(App Group)을 씁니다. 기기 백업에 포함될 수 있는 정보는 9항에서 설명합니다."]]),
     ("4. 기기 안에서만 처리하는 기능",
      [["사진 속 글자·바코드 인식: 기기 안의 인식 기능으로 처리합니다(안드로이드는 기기 안 인식 모델, 아이폰은 Apple Vision).",
        "날짜·장소 이름 후보: 읽은 글자에서 후보를 고를 뿐이며, 이용자가 확인한 값만 알림과 기록에 씁니다.",
@@ -98,6 +106,7 @@ PRIVACY_KO = [
        "다른 앱 위에 표시(선택): 캡처 직후 화면 구석에 폴더 버튼을 띄우기 위해",
        "카메라: 앱 안에서 기록 사진을 찍기 위해",
        "마이크: 요리 모드에서 \"다음\", \"다시\" 같은 짧은 음성 명령을 알아듣기 위해",
+       "정확한 알람 및 리마인더(선택): 이용자가 설정한 요리 타이머를 앱을 벗어난 뒤에도 정해진 시각에 알리기 위해 사용합니다. 휴대폰 설정에서 켜거나 끌 수 있으며, 알림 권한이나 기기 설정에 따라 알림이 제한될 수 있습니다.",
        "미디어 관리: 이용자가 \"갤러리에서 삭제\"를 고른 사진을 휴대폰 휴지통으로 옮기기 위해",
        "그 밖에 진동, 재부팅 후 감지 다시 켜기, 백그라운드 감지 유지, 네트워크 연결 상태 확인(인터넷 사용 권한이 아닙니다), Google Play 결제 연결"],
       "### 아이폰",
@@ -114,8 +123,9 @@ PRIVACY_KO = [
       ["공유: 이용자가 고른 앱으로 사진이나 글이 전달됩니다.",
        "지도에서 열기: 장소 이름이 지도 앱(안드로이드는 이용자가 쓰는 지도 앱, 아이폰은 Apple 지도)으로 전달됩니다.",
        "백업 파일: 이용자가 고른 저장 위치에 파일이 만들어집니다. 그 위치가 클라우드라면 해당 서비스에 저장됩니다.",
-       "개선 제안 메일: 메일 앱으로 보내면 개발자는 보낸 사람의 메일 주소와 내용, 함께 적힌 기기 정보(모델·운영체제 버전·앱 버전)를 받고 답장에만 씁니다. "
-       "답장에 필요한 기간이 지나거나 삭제를 요청하면 지웁니다."]]),
+       "안드로이드의 ‘개선 제안 보내기’는 기기 모델, 운영체제 버전, 앱 버전을 메일 초안에 넣습니다. 아이폰의 ‘문의·의견 보내기’는 받는 사람만 지정합니다.",
+       "안드로이드의 ‘내 사용 요약 → 의견 메일 미리 보기’에서 받는 사람, 제목과 본문을 확인할 수 있습니다. ‘메일 작성’을 누르면 쏙이 메일 앱에 초안을 전달합니다. 본문에는 최근 28일의 항목별 합계만 들어가며 개별 날짜나 기기 정보는 넣지 않습니다.",
+       "메일 앱에서 내용을 고치거나 보내지 않고 닫을 수 있습니다. 개발자는 이용자가 직접 보낸 메일의 발신 주소와 내용을 받아 답장에만 쓰며, 답장에 더 이상 필요하지 않거나 삭제를 요청하면 지웁니다."]]),
     ("7. 인터넷 연결",
      ["### 안드로이드",
       "앱에는 인터넷 접근 권한이 없습니다. 쏙 프로 결제와 이용권 확인은 휴대폰에 설치된 Google Play 스토어 앱을 통해 이루어집니다.",
@@ -127,21 +137,25 @@ PRIVACY_KO = [
     ("8. 구매",
      ["\"쏙 프로\"는 안드로이드에서는 Google Play, 아이폰에서는 App Store 결제로 구매합니다. "
       "결제 수단 등 결제 정보는 Google 또는 Apple이 처리하며 개발자에게 전달되지 않습니다. "
-      "앱은 이용권이 있는지만 각 스토어를 통해 확인합니다. 개발자는 구매자의 이름이나 메일 주소를 받지 않습니다."]),
+      "앱은 스토어에서 이용권과 혜택을 확인하고 구매 승인 대기, 구독 갱신 상태, 무료 기간 종료 시각 등 이용권 관리에 필요한 정보를 기기에 저장합니다. 개발자는 구매자의 이름이나 메일 주소를 받지 않습니다.",
+      "안드로이드에서는 지역별 안내를 위해 Google Play 결제 국가 코드를 기기에 저장할 수 있습니다. 구매 확인을 마치지 못하면 재시도를 위해 구매 토큰을 기기에 보관하고, 확인이 끝나거나 보유하지 않은 구매로 확인되면 지웁니다. 이 정보는 ‘내 사용 요약’이나 요약 메일에 들어가지 않습니다."]),
     ("9. 기기 백업",
      ["### 안드로이드",
-      "앱 데이터는 안드로이드 기본 백업과 기기 간 이전에서 제외됩니다. 휴대폰을 바꿀 때는 앱에서 만든 백업 파일로 옮깁니다.",
+      "‘내 사용 요약’의 기록과 기록 설정은 안드로이드 기본 백업, 기기 간 이전, 쏙에서 직접 만드는 백업 파일에 포함되지 않습니다. 새로 설치하면 사용 횟수 기록이 기본으로 켜집니다.",
+      "안드로이드 기본 백업과 기기 간 이전에는 이미 사용한 무료 횟수와 첫 정리 대상의 기준 시각을 담는 파일만 포함하도록 설정했습니다. Google 계정 백업 설정에 따라 이 파일이 Google에 저장될 수 있으며 개발자는 접근할 수 없습니다. 사진, 분류 기록과 사진에서 읽은 글자는 이 파일에 들어가지 않습니다.",
+      "분류 기록과 폴더, 쏙에서 찍은 사진을 옮기려면 쏙에서 백업 파일을 만드세요. 이 파일에도 이미 사용한 무료 횟수와 첫 정리 기준 시각이 들어갑니다. 갤러리의 원본은 따로 옮겨야 합니다.",
       "### 아이폰",
       "앱 데이터는 이용자의 iCloud 백업이나 컴퓨터 백업에 포함될 수 있습니다. 이 백업은 이용자의 Apple 계정과 백업 설정에 따라 Apple 또는 이용자의 컴퓨터에 저장되며, 개발자는 접근할 수 없습니다."]),
     ("10. 보관과 삭제",
-     [["앱을 삭제하면 앱 전용 공간의 기록, 앱에서 찍은 사진, 앱이 보관하던 사본이 모두 함께 지워집니다. "
-       "아이폰에서는 이미 만들어진 iCloud·컴퓨터 백업에 그 백업의 보관 기간 동안 남을 수 있습니다.",
+     [["앱을 삭제하면 앱 전용 공간의 기록, 앱에서 찍은 사진, 앱이 보관하던 사본이 모두 함께 지워집니다. 아이폰에서는 이미 만들어진 iCloud·컴퓨터 백업에 그 백업의 보관 기간 동안 남을 수 있습니다.",
        "앱 안에서 \"쏙에서만 빼기\"를 고르면 쏙의 기록만 지우고 원본 사진은 그대로 둡니다.",
        "원본까지 지우기를 고르면, 안드로이드는 휴대폰 휴지통으로, 아이폰은 시스템 확인을 거쳐 사진 앱의 \"최근 삭제된 항목\"으로 옮겨집니다. 보통 30일 뒤 완전히 지워집니다.",
        "갤러리·사진 앱의 원본은 앱을 삭제해도 남습니다.",
-       "개발자는 이용자 데이터를 따로 보관하지 않으므로 개발자에게 삭제를 요청할 데이터가 없습니다. 개발자에게 보낸 메일은 요청하면 지웁니다."]]),
+       "안드로이드의 ‘설정 → 내 사용 요약’에서 ‘사용 횟수 기록하기’를 끄면 새로 기록하지 않습니다. 기존 기록은 남습니다. 앱이 다음에 사용 기록을 읽거나 갱신할 때 최근 28일을 벗어난 기록을 정리합니다. 앱을 쓰지 않으면 그때까지 기기에 남을 수 있습니다.",
+       "‘사용 기록 지우기’를 확인하면 기기에 저장된 사용 요약의 횟수를 모두 지웁니다. 기록 설정, 사진, 폴더, 남은 무료 횟수와 이용권은 그대로입니다. 메일 앱에 넘긴 초안이나 이미 보낸 메일에는 영향이 없습니다.",
+       "개발자에게 보낸 메일은 삭제를 요청하면 지웁니다."]]),
     ("11. 아동의 개인정보",
-     ["앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동을 포함한 누구의 개인정보도 수집하지 않습니다."]),
+     ["앱은 만 14세 미만 아동을 대상으로 하지 않습니다. 앱은 연령과 관계없이 사용 기록을 개발자에게 자동으로 보내지 않습니다."]),
     ("12. 문의",
      [f"개인정보 처리에 관한 문의는 플래너피규어(Planar Figure) {CONTACT} 로 보내 주세요."]),
     ("13. 방침 변경",
@@ -151,25 +165,31 @@ PRIVACY_KO = [
 PRIVACY_EN = [
     ("1. Summary",
      ["ssok (the \"App\") organizes screenshots and photo notes you will use later, on your phone. "
-      "It is available for Android (Google Play) and iPhone (App Store), and this policy covers both.",
-      ["The developer does not collect any personal information. The developer runs no servers.",
-       "There is no sign-up, no login, no advertising, no analytics and no tracking.",
-       "Your photos and records stay on your device, and the developer cannot see them."],
+      "This policy covers both the Android (Google Play) and iPhone (App Store) apps.",
+      ["ssok works without a developer server, sign-up, login or ads.",
+       "On Android, My activity keeps daily counts on your device. This setting is on by default.",
+       "The App does not automatically send photos or activity to the developer. You can choose to email your activity totals."],
       "Where the platforms differ, such as permissions, internet access and backups, Android and iPhone are described separately below."]),
     ("2. Information collected by the developer",
-     ["None. The App sends nothing to the developer. The developer only receives an email if you choose to send one (see section 6)."]),
+     ["The App does not automatically send information to the developer. If you send an email, the developer receives your email address and the contents of the message you send. Section 6 explains what the App puts in each draft."]),
     ("3. What the App stores on your device",
-     ["The following is stored only in the App's private storage on your device.",
+     ["ssok manages your photos and filing records in its private storage on your device. Section 9 explains backups and device transfers.",
+      "On Android and iPhone, you can practice filing and finding a sample coupon or recipe without giving ssok access to your photos. The sample stays out of your library. Trying it does not start a subscription or use a free save.",
       ["Filing records: which photo went to which folder, dates and place names you set, and whether an item is finished",
        "Text read from photos: part of the text recognized on the device, used for search and for date and place-name suggestions",
        "Photos taken in the App: photo notes taken with the in-app camera (not saved to your gallery or Photos library)",
        "Settings: folder names and order, reminder timing, display language and so on"],
       "### Android",
-      "Original screenshots stay in your gallery. The App never copies or moves them; it only remembers where they are.",
+      "When you file a screenshot from your gallery, ssok records where to find it and which folder you chose. The original stays in your gallery. Filing it creates no new folder or copy in your file manager.",
+      "In Settings → My activity you can see totals and daily counts for the last 28 days, including today, based on the date on your device. Recording is on by default.",
+      ["The App counts the days you opened ssok, the days you used it with full photo access and the days you reopened a sample in its folder.",
+       "It counts captures filed for the first time and reminders set. Captures from your first cleanup count here even though they use no free saves. It also counts how often you reopened a filed capture and how many of those times you opened one filed on an earlier day.",
+       "It separately counts days you needed more free saves, viewed Pro plans or tried to purchase Pro. Tapping a purchase button can count as an attempt even if the payment screen does not open or you cancel."],
+      "My activity records only dates and counts by category. It leaves out photos, text read from photos, file paths, exact times, user or device identifiers, purchase outcomes and amounts.",
       "### iPhone",
       ["Photos already in your Photos library are not copied. The App only keeps a reference (identifier) to them.",
        "Photos received through the share sheet or Shortcuts that cannot be found in your Photos library, and photos taken with the in-app camera, are saved as copies in the App's private storage.",
-       "The App, the ssok share extension and the widgets use a shared storage area on the device (App Group) so they see the same records. It also stays on your device."]]),
+       "The App, the ssok share extension and the widgets use a shared storage area on the device (App Group) so they see the same records. Section 9 explains how device backups work."]]),
     ("4. Processed on the device only",
      [["Text and barcode recognition runs on the device (an on-device model on Android, Apple Vision on iPhone).",
        "Date and place-name suggestions are only suggestions taken from the recognized text. Only values you confirm are used for reminders and records.",
@@ -184,6 +204,7 @@ PRIVACY_EN = [
        "Display over other apps (optional): to show folder buttons in a corner right after a capture",
        "Camera: to take photo notes inside the App",
        "Microphone: to understand short voice commands such as \"next\" or \"again\" in cooking mode",
+       "Exact alarms and reminders (optional): to notify you when a cooking timer you set finishes, including while outside the App. You can enable or disable this access in your phone settings. Notifications may be restricted by notification permissions or device settings.",
        "Media management: to move photos you chose to delete from the gallery into your phone's trash",
        "Also: vibration, restarting detection after reboot, keeping detection running, checking network status (this is not internet access), Google Play billing"],
       "### iPhone",
@@ -200,8 +221,9 @@ PRIVACY_EN = [
       ["Share: photos or text go to the app you pick.",
        "Open in Maps: the place name goes to a map app (your map app on Android, Apple Maps on iPhone).",
        "Backup file: a file is created at the location you pick. If that location is a cloud service, the file is stored there.",
-       "Feedback email: if you send it, the developer receives your email address, the message and the device details included (model, OS version, app version), used only to reply. "
-       "It is deleted once no longer needed for the reply, or on request."]]),
+       "On Android, Send feedback adds your device model, OS version and app version to the draft. On iPhone, Contact and feedback sets only the recipient.",
+       "On Android, go to My activity → Preview feedback email to review the recipient, subject and message. Tap Write email to pass the draft to your email app. The body contains only totals by category for the last 28 days. It leaves out individual dates and device details.",
+       "You can edit the draft in your email app or close it without sending. If you send it, the developer receives your email address and message, uses them only to reply and deletes them when no longer needed for the reply or on request."]]),
     ("7. Internet access",
      ["### Android",
       "The App has no internet permission. ssok Pro purchases and access checks go through the Google Play Store app on your phone.",
@@ -213,21 +235,25 @@ PRIVACY_EN = [
     ("8. Purchases",
      ["\"ssok Pro\" is purchased through Google Play on Android and through the App Store on iPhone. "
       "Payment details are handled by Google or Apple and are not shared with the developer. "
-      "The App only checks with the store whether you have access. The developer does not receive the buyer's name or email address."]),
+      "The App checks your access and offer eligibility with the store. On your device it stores details needed to manage access, such as pending approvals, renewal status and the end of a free trial. The developer does not receive the buyer's name or email address.",
+      "On Android, ssok may store the Google Play billing country code on your device to show information for your region. If a purchase still needs confirmation, the App keeps its purchase token on the device to retry. It removes the token when Google Play confirms the purchase or reports that you no longer own it. These details are excluded from My activity and its email draft."]),
     ("9. Device backups",
      ["### Android",
-      "App data is excluded from Android's built-in backup and device-to-device transfer. To move to a new phone, use the backup file made in the App.",
+      "My activity counts and the recording setting are excluded from Android backups, device-to-device transfers and backup files you create in ssok. Recording is on by default on a new installation.",
+      "For Android backups and device transfers, ssok includes only the file for the free-use count and the cutoff time for the first cleanup batch. Depending on your Google Account backup settings, Google may store this file. The developer cannot access it. The file contains no photos, filing records or text read from photos.",
+      "To move filing records, folders and photos taken in ssok, create a backup file in the App. It also includes the free-use count and first cleanup cutoff time. Move the originals in your gallery separately.",
       "### iPhone",
       "App data may be included in your own iCloud or computer backup. That backup is stored by Apple or on your computer according to your Apple Account and backup settings, and the developer cannot access it."]),
     ("10. Retention and deletion",
-     [["Deleting the App deletes its records, photos taken in the App and copies it kept. "
-       "On iPhone, they may remain in iCloud or computer backups made earlier, for as long as those backups are kept.",
+     [["Deleting the App deletes its records, photos taken in the App and copies it kept. On iPhone, they may remain in iCloud or computer backups made earlier, for as long as those backups are kept.",
        "\"Remove from ssok only\" deletes the record in ssok and leaves the original photo as it is.",
        "If you choose to delete the original too, it moves to your phone's trash on Android, or, after the system's confirmation, to \"Recently Deleted\" in Photos on iPhone. It is usually removed for good after 30 days.",
        "Originals in your gallery or Photos library remain when you delete the App.",
-       "The developer keeps no copy of your data, so there is nothing to request deletion of from the developer. Emails you sent to the developer are deleted on request."]]),
+       "On Android, turn off Keep daily counts in Settings → My activity to stop recording. Existing counts remain. The App removes entries outside the last 28 days when it next loads or updates activity. If you stop using the App, old entries may remain on the device until then.",
+       "Confirm Clear activity to delete all saved activity counts on this device. This leaves the recording setting, photos, folders, remaining free saves and Pro access unchanged. It does not remove drafts passed to your email app or messages already sent.",
+       "You can ask the developer to delete emails you have sent."]]),
     ("11. Children",
-     ["The App is not directed to children under 14 and does not collect personal information from anyone, including children."]),
+     ["The App is not directed to children under 14. It does not automatically send anyone’s activity to the developer."]),
     ("12. Contact",
      [f"Questions about privacy: Planar Figure, {CONTACT}"]),
     ("13. Changes",
@@ -244,20 +270,21 @@ TERMS_KO = [
      ["앱은 이용자의 기기 안에서 스크린샷을 폴더로 정리하고, 날짜 알림·검색·요리 모드·사진 기록·위젯·백업 파일 같은 기능을 제공하는 도구입니다. "
       "별도 서버나 계정 없이 기기 안에서 동작합니다."]),
     ("3. 쏙 프로와 계속 쓸 수 있는 기능",
-     [["새 캡처를 담고 새 기록을 시작하려면 \"쏙 프로\" 이용권이 필요합니다.",
+     [["안드로이드 1.0.6부터 사진 전체 접근을 허용한 뒤 처음 찾은 기존 스크린샷 목록은 정리를 끝낼 때까지 무료로 담고 정리할 수 있습니다. 이 첫 목록의 저장은 무료 횟수에서 차감하지 않으며, 이후 새로 생긴 사진은 첫 목록에 추가되지 않습니다.",
+       "새 캡처는 이용권과 상관없이 늘 미분류에 모입니다. 안드로이드 1.0.8부터 무료 횟수는 미분류의 캡처를 처음 폴더에 담을 때 1회씩 차감하며, 새 촬영 기록 시작과 합쳐 총 20회 무료로 사용할 수 있습니다. 폴더 사이 옮기기·이미 담은 항목의 재분류는 차감하지 않으며, 담은 것을 지우거나 되돌려도 사용 횟수는 되돌아가지 않습니다.",
+       "그 뒤 캡처를 폴더에 담고 새 기록을 시작하려면 \"쏙 프로\" 이용권이 필요합니다.",
        "이용권이 없어도 이미 담은 것을 열고, 꺼내 쓰고, 끝내고, 삭제할 수 있습니다. 날짜 알림, 요리 모드, 폴더 만들기, 이미 시작한 기록에 사진 추가하기도 계속 쓸 수 있습니다.",
-       "쏙 프로는 월 구독과 평생 구매 두 가지이며, 제공하는 기능은 같습니다. 한국 기준 월 구독은 월 2,000원, 평생 구매는 15,000원입니다. "
-       "다른 국가의 통화·세금·최종 가격은 각 스토어의 구매 화면에 표시됩니다.",
+       "쏙 프로는 월 구독과 평생 구매 두 가지이며, 제공하는 기능은 같습니다. Google Play 안드로이드판의 한국 기준 월 구독은 월 1,000원, 평생 구매는 15,000원입니다. 해외 안드로이드 월 요금도 1,000원을 기준으로 환산·인하했습니다. 아이폰판 및 다른 국가의 통화·세금·최종 가격은 각 스토어의 구매 화면에서 확인해 주세요.",
        "앱 자체에서 따로 운영하는 무료 체험 기간은 없습니다."]]),
     ("4. 월 구독: 첫 달 무료와 자동 갱신",
      [["월 구독을 처음 시작하는 이용자는 첫 달을 무료로 쓸 수 있습니다. 첫 달 무료는 스토어 계정당 한 번이며, 받을 수 있는지는 각 스토어가 정합니다"
        "(Google Play의 무료 체험, App Store의 첫 구독 혜택).",
-       "무료 기간이 끝나면 해지하지 않는 한 유료 구독으로 자동 전환되고, 이후 매월 자동 갱신되며 요금이 청구됩니다.",
+       "무료 기간 이후의 유료 전환은 각 스토어의 동의 절차와 구매 화면에 표시된 조건에 따릅니다. 한국 Google Play는 유료 전환 전에 동의를 요청하며, 기한 내 동의하지 않으면 구독을 취소합니다. 유료 구독은 해지하지 않는 한 매월 자동 갱신되며 요금이 청구됩니다.",
        "Google Play: 무료 체험이 끝나기 전에 해지하면 요금이 청구되지 않습니다. 해지는 Google Play 앱 → 프로필 → 결제 및 정기 결제 → 정기 결제에서 할 수 있습니다.",
        "App Store: 무료 기간을 포함해 현재 기간이 끝나기 최소 24시간 전에 해지하지 않으면 자동으로 갱신되며, 기간이 끝나기 전 24시간 안에 다음 기간 요금이 Apple 계정으로 청구됩니다. "
        "해지는 설정 → Apple 계정 → 구독에서 할 수 있습니다.",
        "해지해도 이미 결제한 기간(또는 남은 무료 기간)이 끝날 때까지 이용할 수 있고, 그 뒤로는 갱신되지 않습니다. 앱 삭제만으로는 구독이 해지되지 않습니다.",
-       "안드로이드판은 월 구독 이용권을 확인하기 위해 24시간에 한 번 Google Play에 연결합니다. 확인하지 못해 새로 담기가 잠시 멈춰도 기존 자료는 계속 열 수 있습니다.",
+       "안드로이드판은 월 구독 이용권을 정기적으로 Google Play에서 확인합니다. 마지막으로 이용권을 확인한 뒤 최대 3일 동안 오프라인에서도 새로 담을 수 있습니다. 이 기간 안에 다시 확인하지 못하면 새로 담기가 일시 중단되며, 인터넷에 연결해 구매 내역을 다시 확인하면 이용권 상태에 따라 재개됩니다. 기존 자료 열람·사용·정리·삭제는 계속할 수 있습니다. 실제 이용 가능 기간은 스토어가 확인한 구독 상태에 따릅니다.",
        "구독 가격이 바뀌면 각 스토어의 절차에 따라 미리 알립니다."]]),
     ("5. 평생 구매",
      [["평생 구매는 한 번만 결제하며 자동 갱신이나 정기 청구가 없습니다.",
@@ -299,20 +326,21 @@ TERMS_EN = [
      ["The App organizes screenshots into folders on your device and offers date reminders, search, cooking mode, photo notes, widgets and backup files. "
       "It works on your device, with no server and no account."]),
     ("3. ssok Pro and what stays available",
-     [["Adding new captures and starting new records requires \"ssok Pro\" access.",
+     [["Starting with Android version 1.0.6, the existing screenshots found on the first scan after full photo access is granted can be saved and organized for free until that batch is finished. Saving this initial batch does not use the free-save allowance. Screenshots created later are not added to that batch.",
+       "New screenshots always collect in Unsorted, with or without ssok Pro. Starting with Android version 1.0.8, a free use is counted when a screenshot is first filed from Unsorted into a folder; filing and starting new photo records share a total of 20 free uses. Moving items between folders or reorganizing saved items does not use one, and deleting or undoing does not restore the allowance.",
+       "After that, filing screenshots into folders and starting new records requires \"ssok Pro\" access.",
        "Without it, you can still open, use, finish and delete what you already saved. Date reminders, cooking mode, making folders and adding photos to a record you already started also keep working.",
-       "ssok Pro comes as a monthly subscription or a lifetime purchase with the same features. In South Korea, the monthly subscription is KRW 2,000 per month and the lifetime purchase is KRW 15,000. "
-       "Local currency, taxes and the final price are shown on the store's purchase screen.",
+       "ssok Pro comes as a monthly subscription or a lifetime purchase with the same features. For Android on Google Play in South Korea, the monthly subscription is KRW 1,000 per month and the lifetime purchase is KRW 15,000. Android monthly prices in other countries have also been reduced using KRW 1,000 as the conversion basis. Check the relevant store purchase screen for iPhone prices, local currency, taxes and the final amount.",
        "The App does not run a separate trial period of its own."]]),
     ("4. Monthly subscription: free first month and auto-renewal",
      [["New subscribers can use the first month free. The free month is available once per store account, and eligibility is decided by the store "
        "(a Google Play free trial or an App Store introductory offer).",
-       "When the free month ends, the subscription converts to a paid subscription and renews automatically every month unless you cancel.",
+       "Conversion after the free month follows the store's consent process and the conditions shown at purchase. In South Korea, Google Play requests consent before paid conversion and cancels the subscription if consent is not provided by the deadline. Paid subscriptions renew automatically every month unless you cancel.",
        "Google Play: cancel before the free trial ends and you will not be charged. Cancel in the Google Play app → profile → Payments & subscriptions → Subscriptions.",
        "App Store: the subscription renews automatically unless cancelled at least 24 hours before the end of the current period, including the free month. "
        "Your Apple Account is charged for the next period within 24 hours before the current period ends. Cancel in Settings → Apple Account → Subscriptions.",
        "After cancelling, access continues until the end of the paid period (or the remaining free month), with no further renewal. Deleting the App does not cancel a subscription.",
-       "On Android, the App checks monthly access with Google Play once every 24 hours. If it cannot check, adding new items may pause, while saved items remain available.",
+       "On Android, the App periodically checks your monthly subscription with Google Play. You can keep adding items offline for up to three days after the last successful verification. If the subscription cannot be verified within that time, adding new items pauses until you reconnect and refresh your purchases, subject to your subscription status. You can still open, use, organize and delete existing items. Access remains subject to the subscription status verified by the store.",
        "If the subscription price changes, you will be notified in advance according to each store's process."]]),
     ("5. Lifetime purchase",
      [["The lifetime purchase is a one-time payment with no automatic renewal or recurring charges.",
@@ -352,6 +380,10 @@ SUPPORT_KO = [
     ("문의하기",
      [f"사용 중 궁금한 점, 오류, 개선 제안은 {CONTACT} 로 보내 주세요. 쓰고 있는 휴대폰 기종과 운영체제 버전, 앱 버전을 함께 적어 주시면 더 빨리 도와드릴 수 있어요. "
       "앱 설정의 \"개선 제안 보내기\"(안드로이드)나 \"문의·의견 보내기\"(아이폰)로도 메일을 쓸 수 있어요."]),
+    ("결제 전에 써 볼 수 있나요?",
+     ["첫 화면에서 ‘예시로 해보기’를 누르세요. 사진 접근을 허용하지 않은 안드로이드에서는 ‘권한 없이 예시로 해보기’로 표시돼요. 아이폰에서는 쏙 프로의 이용권 선택 화면에서도 체험할 수 있어요.",
+      "예시 쿠폰이나 레시피를 고르고 폴더에 담은 뒤, 그 폴더를 열어 다시 찾아보세요. 사진 접근 권한이나 구독 신청은 필요 없어요.",
+      "예시는 실제 보관함에 남지 않아요. 알림이 설정되거나 구독이 시작되지 않고, 무료 횟수도 줄어들지 않아요."]),
     ("안드로이드에서 스크린샷은 어떻게 담나요?",
      [["설정에서 스크린샷 감지를 켜 두면, 캡처하는 순간 화면 구석의 폴더 버튼이나 알림에서 폴더를 고를 수 있어요(폴더 버튼은 \"다른 앱 위에 표시\"를 허용했을 때 떠요).",
        "고르지 않고 넘긴 캡처는 미분류에 모여 있어 나중에 정리할 수 있어요.",
@@ -363,12 +395,17 @@ SUPPORT_KO = [
        "앱 안에서: 사진 고르기로 필요한 사진만 담기",
        "앱을 열 때 모아오기: \"모든 사진\" 접근을 허용하고 \"앱을 열 때 새 스크린샷 모아오기\"를 켜면, 켠 뒤에 찍은 스크린샷을 앱을 열 때 미분류로 모아 와요"]]),
     ("쏙 프로 없이 쓸 수 있는 기능은요?",
-     ["새 캡처를 담고 새 기록을 시작할 때만 쏙 프로가 필요해요. 이미 담은 것 열기·꺼내 쓰기·끝내기·삭제, 날짜 알림, 요리 모드, 폴더 만들기, "
-      "이미 시작한 기록에 사진 추가는 이용권이 없어도 계속 돼요. 광고는 없어요."]),
+     ["### 안드로이드",
+      "사진 전체 접근을 허용한 뒤 처음 찾은 기존 스크린샷은 정리를 끝낼 때까지 무료로 담을 수 있어요. 중간에 나가도 홈에서 이어서 정리할 수 있고, 이때 담는 캡처는 무료 20회에서 차감하지 않아요.",
+      "새 캡처가 미분류에 모이는 것은 계속 무료예요. 새 캡처를 처음 폴더에 담으면 한 장에 1회, 새 촬영 기록을 시작하면 기록당 1회씩, 합쳐서 20회 무료예요. 저장에 성공했을 때만 써요. 이미 담은 캡처를 옮기거나 다시 분류해도 차감하지 않아요. 삭제하거나 되돌려도 사용한 횟수는 돌아오지 않아요. 20회를 모두 쓰면 새 캡처를 폴더에 담거나 새 촬영 기록을 시작할 때 쏙 프로가 필요해요.",
+      "### 아이폰",
+      "예시 체험은 무료예요. 내 사진을 새로 담거나 새 촬영 기록을 시작하려면 처음부터 쏙 프로가 필요해요. 안드로이드의 첫 정리 무료와 무료 20회는 아이폰에 적용되지 않아요.",
+      "### 두 기기 모두",
+      "이미 담은 것 열기·꺼내 쓰기·끝내기·삭제, 날짜 알림, 요리 모드, 폴더 만들기, 이미 시작한 기록에 사진 추가는 이용권이 없어도 계속 돼요. 광고는 없어요."]),
     ("첫 달 무료는 어떻게 되나요?",
-     ["월 구독(한국 기준 월 2,000원)을 처음 시작하면 첫 달이 무료예요. 스토어 계정당 한 번이고, 무료 달이 끝나면 해지하지 않는 한 매월 자동 갱신돼요. "
-      "결제를 원하지 않으면 안드로이드는 무료 기간이 끝나기 전에, 아이폰은 끝나기 최소 24시간 전에 해지해 주세요. "
-      "한 번만 결제하고 싶다면 평생 구매(한국 기준 15,000원)를 고르면 돼요. 두 상품의 기능은 같아요."]),
+     ["첫 달 무료 혜택은 스토어가 대상 계정에 제공할 때 월 구독 신청 후 사용할 수 있어요. 결제를 원하지 않으면 안드로이드는 무료 기간이 끝나기 전에, 아이폰은 끝나기 최소 24시간 전에 해지해 주세요.",
+      "한국 Google Play는 무료 기간에서 유료로 전환하기 전에 동의를 요청하며, 기한 내 동의하지 않으면 구독이 취소돼요. 유료 구독은 해지하지 않는 한 매월 자동 갱신돼요.",
+      "한국 Google Play 기준 월 구독은 월 1,000원, 평생 구매는 한 번에 15,000원이에요. 두 상품의 기능은 같아요. 아이폰판과 해외의 최종 가격·혜택은 각 스토어 구매 화면에서 확인해 주세요."]),
     ("구독은 어떻게 해지하나요?",
      ["### 안드로이드",
       "Google Play 앱 → 오른쪽 위 프로필 → 결제 및 정기 결제 → 정기 결제 → 쏙 → 정기 결제 취소.",
@@ -394,13 +431,20 @@ SUPPORT_KO = [
        "안드로이드는 배터리 최적화가 앱을 멈추게 할 수 있어요. 앱 설정의 권한 목록에서 배터리 항목을 눌러 \"제한 없음\"으로 두면 감지와 알림이 안정적이에요.",
        "날짜 알림 시점은 앱 설정의 \"날짜 알림\"에서 고를 수 있어요."]]),
     ("내 사진은 어디에 저장되나요?",
-     ["모두 휴대폰 안에 있어요. 개발자 서버가 없고, 로그인·광고·분석 도구도 없어요. 자세한 내용은 개인정보 처리방침을 확인해 주세요."]),
+     ["폴더에 담아도 원본은 갤러리나 사진 앱에 그대로 남아요. 쏙에서 찍은 사진과 앱에 따로 저장한 사본은 쏙 전용 공간에 있어요. 쏙은 개발자 서버, 로그인, 광고 없이 작동해요."]),
+    ("안드로이드에서 내 사용 요약을 끄거나 지우려면요?",
+     ["설정 → 내 사용 요약에서 ‘사용 횟수 기록하기’를 끄면 새 기록을 멈춰요. 처음에는 켜져 있어요. ‘사용 기록 지우기’는 기존 기록만 지우고 무료 횟수와 이용권은 그대로 둬요.",
+      "최근 28일간의 사용 횟수는 이 기기에 기록해요. 자동으로 보내지 않아요. 원하면 합계를 미리 보고 메일 앱에서 직접 보낼 수 있어요. 자세한 내용은 개인정보 처리방침을 확인해 주세요."]),
 ]
 
 SUPPORT_EN = [
     ("Contact",
      [f"For questions, problems or suggestions, email {CONTACT}. Including your phone model, OS version and app version helps us help you faster. "
       "You can also write from \"Send feedback\" (Android) or \"Contact and feedback\" (iPhone) in the App's settings."]),
+    ("Can I try ssok before paying?",
+     ["Tap “Try a sample” on the welcome screen. On Android, look for “Try without photo access” if you have not granted photo access. On iPhone, you can also try a sample when choosing a plan on the ssok Pro screen.",
+      "File a sample coupon or recipe, then open its folder and find it again. You can do this without granting photo access or subscribing.",
+      "The sample stays out of your library. Trying it does not set a reminder, start a subscription or use a free save."]),
     ("How do I save screenshots on Android?",
      [["Turn on screenshot detection in Settings. When you take a screenshot, pick a folder from the folder buttons in the corner of the screen or from the notification (the buttons appear when \"Display over other apps\" is allowed).",
        "Screenshots you skip are kept in Unsorted so you can file them later.",
@@ -412,13 +456,17 @@ SUPPORT_EN = [
        "In the App: choose only the photos you need with the photo picker",
        "Collect on open: allow access to all photos and turn on \"Collect new screenshots when you open ssok\". Screenshots taken after you turn it on are gathered into Unsorted when you open the App"]]),
     ("What can I use without ssok Pro?",
-     ["ssok Pro is needed only to add new captures and start new records. Opening, using, finishing and deleting saved items, date reminders, cooking mode, making folders "
-      "and adding photos to a record you already started keep working without it. There are no ads."]),
+     ["### Android",
+      "After you grant full photo access, you can organize the existing screenshots found in the first cleanup for free until you finish that batch. You can resume from Home. Filing these captures uses none of your 20 free saves.",
+      "Collecting new screenshots in Unsorted stays free. You have 20 free saves in total. Filing a new screenshot for the first time uses one save per screenshot. Starting a new photo record uses one save per record. Only successful saves count. Moving or refiling a saved capture uses no further saves. Deleting or undoing does not restore a save. After 20 saves you need ssok Pro to file new captures or start new photo records.",
+      "### iPhone",
+      "You can try the samples for free. You need ssok Pro to save your own photos or start a new photo record, including the first one. The free first cleanup and 20 free saves are only available on Android.",
+      "### Both platforms",
+      "You can still open, use, finish and delete saved items, set date reminders, use cooking mode, create folders and add photos to an existing record without a plan. There are no ads."]),
     ("How does the free first month work?",
-     ["When you start the monthly subscription (KRW 2,000 per month in South Korea; local prices are shown in the store) for the first time, the first month is free. "
-      "It is available once per store account. After the free month, the subscription renews every month unless you cancel. "
-      "To avoid being charged, cancel before the free trial ends on Android, or at least 24 hours before it ends on iPhone. "
-      "If you prefer to pay once, choose the lifetime purchase (KRW 15,000 in South Korea). Both offer the same features."]),
+     ["If the store offers your account a free month, it begins when you subscribe to the monthly plan. To avoid being charged, cancel before the free trial ends on Android or at least 24 hours before it ends on iPhone.",
+      "In South Korea, Google Play requests consent before the trial becomes paid and cancels the subscription if consent is not provided by the deadline. Paid subscriptions renew every month unless you cancel.",
+      "On Google Play in South Korea, the monthly subscription is KRW 1,000 per month and the lifetime purchase is KRW 15,000 once. Both offer the same features. Check the relevant store purchase screen for iPhone prices, international prices and offer eligibility."]),
     ("How do I cancel my subscription?",
      ["### Android",
       "Google Play app → profile icon (top right) → Payments & subscriptions → Subscriptions → ssok → Cancel subscription.",
@@ -444,7 +492,10 @@ SUPPORT_EN = [
        "On Android, battery optimization may stop the App. Tap the battery item in the App's permission list and set it to \"Unrestricted\" for reliable detection and reminders.",
        "You can choose when date reminders arrive under \"Date reminders\" in the App's settings."]]),
     ("Where are my photos stored?",
-     ["Everything stays on your phone. There is no developer server, no login, no ads and no analytics. See the Privacy Policy for details."]),
+     ["When you file a photo, the original stays in your gallery or Photos library. Photos taken in ssok and any private copies are in the App’s own storage. ssok works without a developer server, login or ads."]),
+    ("How do I turn off or clear My activity on Android?",
+     ["Go to Settings → My activity. Turn off Keep daily counts to stop recording new activity. It is on by default. Clear activity deletes past counts and leaves your free saves and Pro access unchanged.",
+      "The last 28 days of counts stay on this device. Nothing is sent automatically. You can preview your totals and choose to send them from your email app. See the Privacy Policy for details."]),
 ]
 
 
@@ -512,6 +563,13 @@ def page(file, title, inner):
 def bilingual(file, ko_title, en_title, ko, en, dated=True):
     meta_ko = f"{APP_KO} · 시행일 {EFFECTIVE_KO}" if dated else f"{APP_KO} · 안드로이드 · 아이폰"
     meta_en = f"{APP_EN} · Effective {EFFECTIVE_EN}" if dated else f"{APP_EN} · Android · iPhone"
+    if file == "privacy.html":
+        if PRIVACY_EFFECTIVE_KO and PRIVACY_EFFECTIVE_EN:
+            meta_ko = f"{APP_KO} · 시행일 {PRIVACY_EFFECTIVE_KO}"
+            meta_en = f"{APP_EN} · Effective {PRIVACY_EFFECTIVE_EN}"
+        else:
+            meta_ko = f"{APP_KO} · 검토 초안 · 시행일 미정"
+            meta_en = f"{APP_EN} · Review draft · Effective date pending"
     page(file, f"{ko_title} · {APP_KO}", f"""
 <h1>{esc(ko_title)}</h1>
 <p class="meta">{meta_ko} · <a href="#en">English</a></p>
